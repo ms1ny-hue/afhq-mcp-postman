@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ms1ny-hue/afhq-agent-skills",
+  "title": "Agentic Finance HQ Build Studio",
+  "description": "Find public developer skills, cross-industry app ideas, and runnable project kits.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agenticfinancehq.com/resources/agent-skills",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agenticfinancehq.com/api/mcp"
+    }
+  ]
+}
