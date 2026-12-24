@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "Agentic Finance HQ | Public MCP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Inspect and call AFHQ\u2019s six public read-only MCP tools. No credentials, no private content, no purchases. Independent developer resource at https://agenticfinancehq.com/resources/agent-skills."
+  },
+  "variable": [
+    {
+      "key": "mcp_endpoint",
+      "value": "https://agenticfinancehq.com/api/mcp",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Initialize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Negotiate the MCP protocol. The endpoint is public and stateless; no account or API key is required.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"afhq-postman\",\n      \"version\": \"1.0.0\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(1));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Server identity', () => pm.expect(envelope.result.serverInfo.name).to.eql('afhq-agent-skills'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 List available tools",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Inspect the public contract before using any tool.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(2));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Six read-only public tools', () => {pm.expect(envelope.result.tools).to.have.lengthOf(6); envelope.result.tools.forEach(t=>pm.expect(t.annotations.readOnlyHint).to.eql(true));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 search_skills",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Find reusable public skills for event-driven applications.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_skills\",\n    \"arguments\": {\n      \"query\": \"webhook\",\n      \"limit\": 3\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(3));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 get_skill_metadata",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Inspect exact skill metadata, not private prompt contents.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_skill_metadata\",\n    \"arguments\": {\n      \"name\": \"feature-spec-to-build\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(4));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 get_free_skill",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Read an original public starter for turning a feature spec into implementation.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_free_skill\",\n    \"arguments\": {\n      \"name\": \"feature-spec-to-build\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(5));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 find_applications",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Discover example applications, not evidence of validated market demand.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"find_applications\",\n    \"arguments\": {\n      \"query\": \"booking\",\n      \"limit\": 3\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(6));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 search_project_kits",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Find runnable project starters by business problem.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_project_kits\",\n    \"arguments\": {\n      \"query\": \"booking\",\n      \"limit\": 3\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(7));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 get_project_kit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Retrieve public architecture, implementation steps and starter links; no execution or transaction.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_project_kit\",\n    \"arguments\": {\n      \"slug\": \"appointment-booking\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(8));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
