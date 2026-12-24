@@ -1,0 +1,26 @@
+name: Publish AFHQ public MCP metadata
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve pinned public manifest and official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --output server.json 'https://raw.githubusercontent.com/ms1ny-hue/afhq-mcp-postman/ff7e9b548cff64e0b50fe1411b32088ea4a52649/server.json'
+          curl --fail --silent --show-error --location --proto '=https' --output publisher.tar.gz 'https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz'
+          echo 'f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  publisher.tar.gz' | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish public metadata using ephemeral GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
+          ./mcp-publisher logout
