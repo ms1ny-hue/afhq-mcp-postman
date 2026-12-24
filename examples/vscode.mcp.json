@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "afhq-agent-skills": {
+      "type": "http",
+      "url": "https://agenticfinancehq.com/api/mcp"
+    }
+  }
+}
