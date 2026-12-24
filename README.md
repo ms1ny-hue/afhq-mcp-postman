@@ -8,6 +8,8 @@ Explore a real public Model Context Protocol (MCP) server from Postman or a codi
 
 ## Run in Postman
 
+[Open the public Postman API Network collection](https://www.postman.com/michael-stanat-7829181/agentic-finance-hq-public-developer-apis/collection/d7j9tcy/agentic-finance-hq-public-mcp-api). The server is also [listed in the official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ms1ny-hue%2Fafhq-agent-skills/versions/1.0.0).
+
 1. Download `afhq-public-mcp.postman_collection.json` and import it as a collection in Postman.
 2. Leave the collection variable `mcp_endpoint` at the public HTTPS endpoint.
 3. Run **Initialize** and **List available tools**. The requests use JSON-RPC and accept either JSON or server-sent events (SSE).
@@ -34,6 +36,6 @@ With Python 3, curl and internet access:
 python3 verify.py
 ```
 
-The script checks HTTP status through curl, JSON-RPC IDs, server identity, all six public read-only tool annotations and each tool's returned content. All eight requests passed against the live public server on December 24, 2026. Postman import and Collection Runner have not yet been independently tested. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
+The script checks HTTP status through curl, JSON-RPC IDs, server identity, all six public read-only tool annotations and each tool's returned content. All eight requests passed against the live public server on December 24, 2026. The public collection was also imported and run in Postman on December 24, 2026: eight requests, 40 passing checks and zero errors. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
 
 The collection and verification script are independently authored by Agentic Finance HQ. This is not an official Postman or Stripe product.
