@@ -2,7 +2,7 @@
   "info": {
     "name": "Agentic Finance HQ | Public MCP API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Inspect and call AFHQ\u2019s six public read-only MCP tools. No credentials, no private content, no purchases. Independent developer resource at https://agenticfinancehq.com/resources/agent-skills."
+    "description": "Inspect and call AFHQ\u2019s eight public read-only MCP tools, including two numeric scenario calculators. Synthetic inputs only; do not submit confidential data. No credentials, no private content, no purchases. Independent developer resource at https://agenticfinancehq.com/resources/agent-skills."
   },
   "variable": [
     {
@@ -96,7 +96,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(2));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Six read-only public tools', () => {pm.expect(envelope.result.tools).to.have.lengthOf(6); envelope.result.tools.forEach(t=>pm.expect(t.annotations.readOnlyHint).to.eql(true));});"
+              "pm.test('Eight read-only public tools', () => { const names = [\"search_skills\", \"get_skill_metadata\", \"get_free_skill\", \"find_applications\", \"search_project_kits\", \"get_project_kit\", \"calculate_cost_of_acceptance\", \"calculate_ai_workflow_cost_capacity\"]; pm.expect(envelope.result.tools.map(t => t.name).sort()).to.eql(names.sort()); envelope.result.tools.forEach(t => {pm.expect(t.annotations.readOnlyHint).to.eql(true); pm.expect(t.annotations.destructiveHint).to.eql(false); pm.expect(t.annotations.openWorldHint).to.eql(false); if(t.name.startsWith(\"calculate_\")) pm.expect(t.annotations.idempotentHint).to.eql(true);}); });"
             ]
           }
         }
@@ -141,7 +141,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(3));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
             ]
           }
         }
@@ -186,7 +186,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(4));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
             ]
           }
         }
@@ -231,7 +231,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(5));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
             ]
           }
         }
@@ -276,7 +276,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(6));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
             ]
           }
         }
@@ -321,7 +321,7 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(7));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
             ]
           }
         }
@@ -366,7 +366,97 @@
               "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(8));",
               "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
               "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
-              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');});"
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); "
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 calculate_cost_of_acceptance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Model a fictional annual processor-price and authorization improvement using numeric assumptions only; no account information or payment action.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_cost_of_acceptance\",\n    \"arguments\": {\n      \"settled\": 500000000,\n      \"variableFees\": 12750000,\n      \"fixedFees\": 750000,\n      \"priceBps\": 8,\n      \"attempted\": 550000000,\n      \"liftPoints\": 0.5,\n      \"retainedPct\": 95,\n      \"marginPct\": 40,\n      \"incrementalCost\": 150000,\n      \"independent\": true\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(9));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); pm.test('Synthetic economics, annual USD', () => { const out=JSON.parse(envelope.result.content[0].text); pm.expect(out.results.rate).to.be.closeTo(0.027,1e-9); pm.expect(out.results.feeSavings).to.eql(400000); pm.expect(out.results.netContribution).to.eql(895000); pm.expect(out.results.total).to.eql(1295000); pm.expect(out.source).to.eql('https://agenticfinancehq.com/tools/cost-of-acceptance'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 calculate_ai_workflow_cost_capacity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": "{{mcp_endpoint}}",
+        "description": "Estimate monthly workflow delivery cost, contribution and planning concurrency from fictional inputs; not a provider price lookup or capacity guarantee.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 10,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_ai_workflow_cost_capacity\",\n    \"arguments\": {\n      \"jobs\": 1000,\n      \"completionPct\": 90,\n      \"steps\": 3,\n      \"inputTokens\": 1000,\n      \"outputTokens\": 200,\n      \"inputRate\": 2,\n      \"outputRate\": 10,\n      \"extraCallsPct\": 10,\n      \"humanPct\": 20,\n      \"humanMinutes\": 5,\n      \"humanHourly\": 60,\n      \"otherPerJob\": 0.1,\n      \"fixedMonthly\": 100,\n      \"pricePerCompleted\": 5,\n      \"peakPerMinute\": 12,\n      \"p95Seconds\": 30,\n      \"headroomPct\": 25\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const raw = pm.response.text();",
+              "const line = raw.split(/\\r?\\n/).find(s => s.startsWith(\"data: \"));",
+              "const envelope = JSON.parse(line ? line.slice(6) : raw);",
+              "pm.test(\"JSON-RPC id matches\", () => pm.expect(envelope.id).to.eql(10));",
+              "pm.test(\"No JSON-RPC error\", () => pm.expect(envelope.error).to.be.undefined);",
+              "pm.test(\"Expected result\", () => pm.expect(envelope.result).to.be.an(\"object\"));",
+              "pm.test('Tool returned content', () => {pm.expect(envelope.result.isError).not.to.eql(true); pm.expect(envelope.result.content[0].text).to.be.a('string');}); pm.test('Synthetic workflow economics and capacity', () => { const out=JSON.parse(envelope.result.content[0].text); pm.expect(out.results.completed).to.eql(900); pm.expect(out.results.totalMonthly).to.be.closeTo(1213.2,1e-6); pm.expect(out.results.revenue).to.eql(4500); pm.expect(out.results.contributionMonthly).to.be.closeTo(3286.8,1e-6); pm.expect(out.results.concurrency).to.eql(8); pm.expect(out.source).to.eql('https://agenticfinancehq.com/tools/ai-workflow-cost-capacity'); });"
             ]
           }
         }

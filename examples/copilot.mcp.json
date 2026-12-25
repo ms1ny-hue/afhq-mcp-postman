@@ -3,7 +3,16 @@
     "afhq-agent-skills": {
       "type": "http",
       "url": "https://agenticfinancehq.com/api/mcp",
-      "tools": ["search_project_kits", "get_project_kit", "search_skills", "get_skill_metadata", "get_free_skill", "find_applications"]
+      "tools": [
+        "search_project_kits",
+        "get_project_kit",
+        "search_skills",
+        "get_skill_metadata",
+        "get_free_skill",
+        "find_applications",
+        "calculate_cost_of_acceptance",
+        "calculate_ai_workflow_cost_capacity"
+      ]
     }
   }
 }
