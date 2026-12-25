@@ -8,7 +8,7 @@ Explore a real public Model Context Protocol (MCP) server from Postman or a codi
 
 ## Run in Postman
 
-[Open the public Postman API Network collection](https://www.postman.com/michael-stanat-7829181/agentic-finance-hq-public-developer-apis/collection/d7j9tcy/agentic-finance-hq-public-mcp-api). The hosted collection was verified for the original six tools; import the updated JSON from this repository to obtain all eight tools and both calculator examples. The server appears in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ms1ny-hue%2Fafhq-agent-skills/versions/1.0.0) and [MCPServers directory](https://mcpservers.org/servers/agenticfinancehq-com-resources-agent-skills). Directory metadata may lag the live server; the current contract is returned by `tools/list`. Listings are not endorsements.
+[Open the public Postman API Network collection](https://www.postman.com/michael-stanat-7829181/agentic-finance-hq-public-developer-apis/collection/d7j9tcy/agentic-finance-hq-public-mcp-api). The hosted collection now includes all eight tools and both calculator examples. All ten requests passed 52 checks in Postman Collection Runner on December 25, 2026, with zero failures or errors. You can also import the JSON from this repository. The server appears in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ms1ny-hue%2Fafhq-agent-skills/versions/1.0.0) and [MCPServers directory](https://mcpservers.org/servers/agenticfinancehq-com-resources-agent-skills). Directory metadata may lag the live server; the current contract is returned by `tools/list`. Listings are not endorsements.
 
 1. Download `afhq-public-mcp.postman_collection.json` and import it as a collection in Postman.
 2. Leave the collection variable `mcp_endpoint` at the public HTTPS endpoint.
@@ -25,7 +25,7 @@ The public endpoint uses Streamable HTTP and does not require an AFHQ account or
 
 For the current Copilot harness, merge the entry from [examples/copilot.mcp.json](examples/copilot.mcp.json) into the workspace-root `.mcp.json` (or your existing Copilot configuration). It uses the portable `mcpServers` format and allows the eight named public tools. For an editor-managed configuration, [examples/vscode.mcp.json](examples/vscode.mcp.json) uses the editor's `.vscode/mcp.json` format. Do not replace unrelated servers or paste credentials. [Microsoft configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) · [Installation URI reference](https://code.visualstudio.com/api/extension-guides/ai/mcp#create-an-mcp-installation-or-lookup-url).
 
-The current VS Code CLI accepted the public HTTP definition in an isolated profile (1.149.1, December 24, 2026). The actual Copilot chat invocation and web-to-editor handoff have not been tested; no Copilot account or plan was changed. The original six tools were verified independently through the public Postman collection. The current eight-tool contract was verified directly using the updated collection requests and curl.
+The current VS Code CLI accepted the public HTTP definition in an isolated profile (1.149.1, December 24, 2026). The actual Copilot chat invocation and web-to-editor handoff have not been tested; no Copilot account or plan was changed. The current eight-tool contract was verified directly using the updated collection requests and curl on December 24, 2026, and independently through the hosted Postman collection on December 25, 2026.
 
 ### First useful result: find a booking starter
 
@@ -66,6 +66,6 @@ With Python 3, curl and internet access:
 python3 verify.py
 ```
 
-The script checks HTTP status through curl, JSON-RPC IDs, server identity, the exact eight-tool list and read-only annotations, all eight tool responses, and each numeric output from the two synthetic calculator cases. All ten requests passed against the live public server on December 24, 2026. The original hosted collection was imported and run in Postman earlier on December 24: eight requests, 40 passing checks and zero errors; the expanded JSON is verified by curl, not a new hosted Postman runner result. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
+The script checks HTTP status through curl, JSON-RPC IDs, server identity, the exact eight-tool list and read-only annotations, all eight tool responses, and each numeric output from the two synthetic calculator cases. All ten requests passed against the live public server on December 24, 2026. The original hosted collection passed 40 checks across eight requests on December 24, 2026. After the hosted collection was updated in place, Postman Collection Runner passed all 52 checks across ten requests on December 25, 2026, with zero failures or errors. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
 
 The collection and verification script are independently authored by Agentic Finance HQ. This is not an official Postman or Stripe product.
