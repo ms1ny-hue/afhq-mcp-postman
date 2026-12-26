@@ -6,6 +6,10 @@ Explore a real public Model Context Protocol (MCP) server from Postman or a codi
 - [Build Studio](https://agenticfinancehq.com/resources/build-studio)
 - [MCP specification: Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports)
 
+## Try it without installing anything
+
+[Open the live AFHQ starter walkthrough](https://agenticfinancehq.com/resources/agent-skills#mcp-live-discovery). Choose a booking, course-access or document-intake problem. The walkthrough calls the public MCP endpoint and returns an actual starter plan, interactive demo, source ZIP and skill file. A matching result is not proof of production fit; partial matches are labeled and unrelated searches get separate suggestions rather than invented results.
+
 ## Run in Postman
 
 [Open the public Postman API Network collection](https://www.postman.com/michael-stanat-7829181/agentic-finance-hq-public-developer-apis/collection/d7j9tcy/agentic-finance-hq-public-mcp-api). The hosted collection now includes all eight tools and both calculator examples. All ten requests passed 52 checks in Postman Collection Runner on December 25, 2026, with zero failures or errors. You can also import the JSON from this repository. The server appears in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ms1ny-hue%2Fafhq-agent-skills/versions/1.0.0) and [MCPServers directory](https://mcpservers.org/servers/agenticfinancehq-com-resources-agent-skills). Directory metadata may lag the live server; the current contract is returned by `tools/list`. Listings are not endorsements.
@@ -66,6 +70,6 @@ With Python 3, curl and internet access:
 python3 verify.py
 ```
 
-The script checks HTTP status through curl, JSON-RPC IDs, server identity, the exact eight-tool list and read-only annotations, all eight tool responses, and each numeric output from the two synthetic calculator cases. All ten requests passed against the live public server on December 24, 2026. The original hosted collection passed 40 checks across eight requests on December 24, 2026. After the hosted collection was updated in place, Postman Collection Runner passed all 52 checks across ten requests on December 25, 2026, with zero failures or errors. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
+The script checks HTTP status through curl, JSON-RPC IDs, server identity, the exact eight-tool list and read-only annotations, all eight tool responses, and each numeric output from the two synthetic calculator cases. All ten requests passed against the live public server again on December 26, 2026. The additional discovery regression checks exercise natural-language searches across three sectors, exact kit lookup, honest no-match behavior, full result counts and download links. The original hosted collection passed 40 checks across eight requests on December 24, 2026. After the hosted collection was updated in place, Postman Collection Runner passed all 52 checks across ten requests on December 25, 2026, with zero failures or errors. Requests made using Python's default urllib client returned HTTP 403; use the supported MCP client or the demonstrated curl path.
 
 The collection and verification script are independently authored by Agentic Finance HQ. This is not an official Postman or Stripe product.
