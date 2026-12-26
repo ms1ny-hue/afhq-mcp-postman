@@ -41,6 +41,12 @@ The current VS Code CLI accepted the public HTTP definition in an isolated profi
 3. In the browser demo, hold slot A and try overlapping slot B for the same provider. B must be rejected. Slot D for a different provider can be held. This is a synthetic local example, not a live scheduling service.
 4. To reproduce without any agent account, run `python3 examples/first_booking.py` (Python 3 and curl). It makes the public discovery requests and prints exact URLs. Download and inspect the starter yourself, then run `node checks.js` in the extracted folder to verify the booking engine. We reran all 12 appointment transitions on December 24, 2026.
 
+## Find relevant skills and use cases
+
+- `search_skills`: use a short business problem or technical phrase. Set `access` to `free` to return only downloadable public starters, `member` for member-guide metadata, or omit it to browse both. The response labels full, partial and no-match results; `total` is the matching count before applying the limit. Member preview URLs now point to the exact guide.
+- `find_applications`: combine a problem with an optional sector, for example `{"query":"subscription access for online courses","sector":"schools"}`. Sector aliases are supported but the filter never silently broadens. If no result matches, the response provides available sectors and a useful next step. Search matches public titles, descriptions and problem text, not URL strings.
+- Treat partial keyword matches as leads for inspection, not exact semantic matches or validated product demand.
+
 ## Examples
 
 | Business problem | Request |

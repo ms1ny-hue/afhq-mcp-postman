@@ -68,3 +68,34 @@ assert len(miss["suggestions"])==3 and miss["nextStep"]
 skills=call_tool("search_skills",{"limit":1},111)
 assert len(skills["items"])==1 and skills["total"]>1
 print("PASS no-match recovery and total count")
+
+# The other discovery tools should handle ordinary business language, preserve
+# access/sector constraints, and avoid matching URLs as if they were content.
+for i,(q,slug) in enumerate([
+    ("create a product spec","feature-spec-to-build"),
+    ("how do I handle duplicate webhook events?","webhook-event-audit"),
+    ("reduce API integration costs","integration-cost-check")
+]):
+    result=call_tool("search_skills",{"query":q,"access":"free"},200+i)
+    assert result["items"][0]["name"]==slug
+    assert all(x["kind"]=="public starter skill" for x in result["items"])
+    assert result["matchMode"] in {"all_terms","partial_terms"}
+    print("PASS free skill search",slug)
+for i,(q,sector,expected) in enumerate([
+    ("prevent duplicate bookings at a clinic","clinics","health"),
+    ("subscription access for online courses","schools","education"),
+    ("document approvals in a law firm","law firm","legal")
+]):
+    result=call_tool("find_applications",{"query":q,"sector":sector},210+i)
+    assert result["items"] and all(expected in x["sector"].lower() for x in result["items"])
+    assert all(x["publicUrl"].endswith("#"+x["guide"]) for x in result["items"])
+    print("PASS scoped application search",sector)
+for i,name in enumerate(["search_skills","find_applications"]):
+    result=call_tool(name,{"query":"https"},220+i)
+    assert result["total"]==0 and result["matchMode"]=="none" and result["nextStep"]
+member=call_tool("search_skills",{"access":"member","limit":1},230)
+assert member["total"]>=60 and member["items"][0]["url"].endswith("#"+member["items"][0]["name"])
+assert "downloadUrl" not in member["items"][0]
+none=call_tool("find_applications",{"sector":"neverland"},231)
+assert none["total"]==0 and "Education" in none["availableSectors"]
+print("PASS no-match scope, URL-only search rejection and exact member preview")
