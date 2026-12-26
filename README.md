@@ -10,6 +10,10 @@ Explore a real public Model Context Protocol (MCP) server from Postman or a codi
 
 [Open the live AFHQ starter walkthrough](https://agenticfinancehq.com/resources/agent-skills#mcp-live-discovery). Choose a booking, course-access or document-intake problem. The walkthrough calls the public MCP endpoint and returns an actual starter plan, interactive demo, source ZIP and skill file. A matching result is not proof of production fit; partial matches are labeled and unrelated searches get separate suggestions rather than invented results.
 
+**Live example, captured December 26, 2026:** choose “Review incoming documents” and the actual endpoint returns a document-intake reference build including four public links and a first implementation step. The partial keyword match is visible so the reader can judge fit. No account or personal document is used.
+
+[![Live public MCP walkthrough connected successfully and returned the Document Intake and Review starter, partial-match notice, implementation step and four public resources](docs/visuals/live-document-intake.webp)](https://agenticfinancehq.com/resources/agent-skills#mcp-live-discovery)
+
 ## Run in Postman
 
 [Open the public Postman API Network collection](https://www.postman.com/michael-stanat-7829181/agentic-finance-hq-public-developer-apis/collection/d7j9tcy/agentic-finance-hq-public-mcp-api). The hosted collection now includes all eight tools and both calculator examples. All ten requests passed 52 checks in Postman Collection Runner on December 25, 2026, with zero failures or errors. You can also import the JSON from this repository. The server appears in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ms1ny-hue%2Fafhq-agent-skills/versions/1.0.0) and [MCPServers directory](https://mcpservers.org/servers/agenticfinancehq-com-resources-agent-skills). Directory metadata may lag the live server; the current contract is returned by `tools/list`. Listings are not endorsements.
